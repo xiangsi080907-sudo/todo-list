@@ -1,0 +1,347 @@
+:root {
+  color-scheme: light;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  background: #eff3ee;
+  color: #152019;
+  --panel-bg: rgba(255, 255, 255, 0.84);
+  --panel-border: #cfd7cf;
+  --panel-shadow: 0 20px 50px rgba(42, 58, 45, 0.12);
+  --button-bg: #153d2d;
+  --button-bg-hover: #20553f;
+  --button-text: #f7fbf7;
+  --surface: #f4f7f3;
+  --surface-strong: #e6ede6;
+  --text-soft: #5d6b61;
+  --danger: #b94a48;
+  --danger-bg: #faeceb;
+  --ring: #245f47;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 38%),
+    linear-gradient(160deg, #eff3ee 0%, #dde8de 48%, #cdddcf 100%);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(100%, 720px);
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(16px);
+}
+
+.panel__header,
+.todo-form,
+.todo-item,
+.todo-actions,
+.todo-edit-form {
+  display: flex;
+}
+
+.panel__header {
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.panel__header h1,
+.panel__header p {
+  margin: 0;
+}
+
+.panel__header p {
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 0.98rem;
+  max-width: 44ch;
+}
+
+.stats {
+  min-width: 144px;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+}
+
+.stats span {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.stats strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.todo-form {
+  margin-top: 24px;
+  gap: 12px;
+}
+
+.todo-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+}
+
+.todo-form input:focus-visible,
+.todo-edit-form input:focus-visible,
+button:focus-visible,
+.todo-toggle:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ring) 30%, transparent);
+  outline-offset: 1px;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+button:hover {
+  background: var(--button-bg-hover);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ghost-button {
+  background: var(--surface);
+  color: inherit;
+  border: 1px solid var(--panel-border);
+}
+
+.ghost-button:hover {
+  background: var(--surface-strong);
+}
+
+.ghost-button--danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: #f0cfcc;
+}
+
+.message {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 2px solid var(--panel-border);
+  border-radius: 14px;
+}
+
+.message--error {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: #f0cfcc;
+}
+
+.empty-state {
+  margin-top: 18px;
+  padding: 26px 20px;
+  text-align: center;
+  background: color-mix(in srgb, white 78%, var(--surface));
+  border: 1px dashed var(--panel-border);
+  border-radius: 18px;
+}
+
+.empty-state h2,
+.empty-state p {
+  margin: 0;
+}
+
+.empty-state p {
+  margin-top: 8px;
+  color: var(--text-soft);
+}
+
+.list-section {
+  margin-top: 18px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.todo-item {
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  background: color-mix(in srgb, white 76%, var(--surface));
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+}
+
+.todo-item--editing {
+  background: #fff;
+}
+
+.todo-toggle {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 3px 0 0;
+  flex: 0 0 auto;
+  border: 2px solid #7f9184;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.todo-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--ring);
+}
+
+.todo-toggle:checked {
+  background: var(--button-bg);
+  border-color: var(--button-bg);
+}
+
+.todo-toggle:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.todo-title--completed {
+  color: var(--text-soft);
+  text-decoration: line-through;
+}
+
+.todo-meta {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.todo-actions {
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.todo-edit-form {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.todo-edit-form input {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  background: var(--surface);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 16px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .panel__header,
+  .todo-form,
+  .todo-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stats {
+    align-self: flex-start;
+  }
+
+  .todo-actions {
+    justify-content: flex-start;
+  }
+
+  .todo-edit-form input {
+    min-width: 0;
+    width: 100%;
+  }
+}

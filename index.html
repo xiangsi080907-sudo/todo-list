@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <header class="panel__header">
+          <div>
+            <h1>Todo List</h1>
+            <p>Keep track of what matters with a simple list that saves automatically.</p>
+          </div>
+          <div class="stats" aria-label="Task summary">
+            <span>Summary</span>
+            <strong id="summary">No tasks yet</strong>
+          </div>
+        </header>
+
+        <form id="todo-form" class="todo-form">
+          <label class="sr-only" for="todo-input">New task</label>
+          <input
+            id="todo-input"
+            name="title"
+            type="text"
+            maxlength="120"
+            placeholder="Add a task"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Add</button>
+        </form>
+
+        <p id="error-message" class="message message--error" role="alert" hidden></p>
+
+        <section id="empty-state" class="empty-state" aria-live="polite">
+          <h2>Nothing here yet</h2>
+          <p>Add your first task to get started.</p>
+        </section>
+
+        <section id="list-section" class="list-section" hidden>
+          <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
